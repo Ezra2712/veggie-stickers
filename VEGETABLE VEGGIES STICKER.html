@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veggie Vibes | Aesthetic Sticker Maker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fdfbf7;
+            --accent-pink: #ffafcc;
+            --accent-blue: #bde0fe;
+            --accent-green: #caffbf;
+            --text-dark: #2b2d42;
+            --glass: rgba(255, 255, 255, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#e8e8e8 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(45deg, #ffafcc, #caffbf, #a2d2ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            color: #888;
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+            width: 90%;
+            max-width: 1200px;
+            padding: 20px;
+        }
+
+        /* Controls Section */
+        .controls {
+            flex: 1;
+            min-width: 300px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.8);
+            height: fit-content;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px solid #eee;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: var(--accent-pink);
+        }
+
+        .color-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .color-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .color-btn.active {
+            border-color: var(--text-dark);
+            transform: scale(1.2);
+        }
+
+        /* Preview Section */
+        .preview-area {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            position: relative;
+            min-height: 400px;
+        }
+
+        /* The Sticker Itself */
+        .sticker {
+            width: 280px;
+            height: 280px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Sticker Text */
+        .sticker-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-5deg);
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-align: center;
+            text-shadow: 2px 2px 0px rgba(255,255,255,0.8);
+            pointer-events: none;
+            z-index: 10;
+            width: 80%;
+            word-wrap: break-word;
+            color: #333;
+        }
+
+        /* CSS Art: 3D Vegetables */
+        /* We simulate 3D using shadows and gradients */
+        
+        /* The White Sticker Border (Aesthetic touch) */
+        .sticker::after {
+            content: '';
+            position: absolute;
+            top: -10px; left: -10px; right: -10px; bottom: -10px;
+            border: 4px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px rgba(0,0,0,0.1);
+            z-index: -1;
+        }
+
+        /* 1. The 3D Carrot */
+        .veggie-carrot {
+            width: 120px;
+            height: 200px;
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6a00 100%);
+            border-radius: 50% 50% 40% 40% / 80% 80% 20% 20%;
+            position: relative;
+            box-shadow: 
+                inset -10px -10px 20px rgba(0,0,0,0.1),
+                10px 10px 0px rgba(0,0,0,0.1); /* The 3D depth */
+            transform: rotate(-10deg);
+        }
+        
+        .veggie-carrot::before { /* Carrot Greens */
+            content: '';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 30px;
+            background: #4a8c2a;
+            border-radius: 10px;
+            box-shadow: -15px 10px 0 #4a8c2a, 15px 5px 0 #4a8c2a;
+        }
+
+        /* 2. The 3D Broccoli */
+        .veggie-broccoli {
+            width: 160px;
+            height: 160px;
+            position: relative;
+            transform: rotate(5deg);
+        }
+        
+        .broccoli-head {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, #8bc34a, #4caf50);
+            border-radius: 50%;
+            box-shadow: 
+                5px 5px 0px #2e7d32,
+                inset -10px -10px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* Texture spots for broccoli */
+        .broccoli-head::after {
+            content: '';
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#a5d6a7 20%, transparent 20%);
+            background-size: 20px 20px;
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        .broccoli-stem {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 60px;
+            background: #8bc34a;
+            border-radius: 10px;
+            z-index: -1;
+            box-shadow: 3px 3px 0px #388e3c;
+        }
+
+        /* 3. The 3D Tomato */
+        .veggie-tomato {
+            width: 140px;
+            height: 130px;
+            background: radial-gradient(circle at 30% 30%, #ff6b6b, #d32f2f);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 
+                8px 8px 0px #b71c1c,
+                inset -10px -10px 20px rgba(0,0,0,0.1);
+            transform: rotate(10deg);
+        }
+
+        .tomato-stem {
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 15px;
+            background: #4caf50;
+            border-radius: 50%;
+            box-shadow: 0 -5px 0 #2e7d32;
+        }
+
+        /* Hidden classes for toggling */
+        .hidden {
+            display: none;
+        }
+
+        /* Animation */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column-reverse;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Fun Download Button */
+        .download-btn {
+            margin-top: 20px;
+            width: 100%;
+            padding: 15px;
+            background: var(--text-dark);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+        }
+
+        .download-btn:hover {
+            background: #ffafcc;
+            color: var(--text-dark);
+            transform: translateY(-2px);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Veggie Vibes</h1>
+        <p class="subtitle">Create aesthetic 3D stickers instantly</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Controls -->
+        <div class="controls">
+            <div class="control-group">
+                <label>Select Vegetable</label>
+                <select id="veggieSelect">
+                    <option value="carrot">Chill Carrot</option>
+                    <option value="broccoli">Happy Broccoli</option>
+                    <option value="tomato">Neon Tomato</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label>Sticker Text</label>
+                <input type="text" id="textInput" placeholder="e.g. Vegging Out" maxlength="12">
+            </div>
+
+            <div class="control-group">
+                <label>Background Aura</label>
+                <div class="color-options">
+                    <div class="color-btn active" style="background: #fff1e6;" onclick="setBg('#fff1e6', this)"></div>
+                    <div class="color-btn" style="background: #e0fbfc;" onclick="setBg('#e0fbfc', this)"></div>
+                    <div class="color-btn" style="background: #f0efeb;" onclick="setBg('#f0efeb', this)"></div>
+                    <div class="color-btn" style="background: #ffe5d9;" onclick="setBg('#ffe5d9', this)"></div>
+                </div>
+            </div>
+
+            <button class="download-btn" onclick="alert('Imagine downloading this sticker right now! 📸')">Download Sticker</button>
+        </div>
+
+        <!-- Preview -->
+        <div class="preview-area" id="previewArea" style="background-color: #fff1e6;">
+            <div class="sticker" id="sticker">
+                <!-- Default Veggie -->
+                <div class="veggie-carrot"></div>
+                
+                <div class="sticker-text" id="stickerText">Vegging Out</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const veggieSelect = document.getElementById('veggieSelect');
+        const textInput = document.getElementById('textInput');
+        const stickerText = document.getElementById('stickerText');
+        const stickerContainer = document.getElementById('sticker');
+        const previewArea = document.getElementById('previewArea');
+
+        // Veggie HTML Templates
+        const veggies = {
+            carrot: `<div class="veggie-carrot"></div>`,
+            broccoli: `<div class="veggie-broccoli"><div class="broccoli-head"></div><div class="broccoli-stem"></div></div>`,
+            tomato: `<div class="veggie-tomato"><div class="tomato-stem"></div></div>`
+        };
+
+        // 1. Handle Veggie Change
+        veggieSelect.addEventListener('change', (e) => {
+            const selectedVeggies = veggies[e.target.value];
+            // Keep the text, remove the veggie div
+            const currentText = stickerText.outerHTML;
+            stickerContainer.innerHTML = selectedVeggies + currentText;
+            // Re-bind text element reference
+            updateTextElement();
+        });
+
+        // 2. Handle Text Change
+        textInput.addEventListener('input', (e) => {
+            const val = e.target.value;
+            stickerText.innerText = val ? val : "Text Here";
+        });
+
+        function updateTextElement() {
+            // Helper to keep reference to the text div after HTML swap
+            const textDiv = document.getElementById('stickerText');
+            if(textDiv) {
+                stickerText.innerText = textInput.value ? textInput.value : "Vegging Out";
+            }
+        }
+
+        // 3. Handle Background Color
+        function setBg(color, btn) {
+            previewArea.style.backgroundColor = color;
+            
+            // Update active class
+            document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        //
